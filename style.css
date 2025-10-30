@@ -1,0 +1,158 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 30px;
+    background-color: #f4f4f9;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+}
+
+/* Estilo para organizar os campos de entrada */
+.entrada-item {
+    display: flex;
+    flex-wrap: wrap; 
+    gap: 10px;
+    margin-bottom: 25px;
+    padding: 15px;
+    background-color: #fff;
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.entrada-item input, .entrada-item button {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+#item-novo {
+    flex-grow: 1; 
+}
+
+#quantidade-item {
+    width: 60px; 
+}
+
+#adicionar-btn {
+    background-color: #ff50ca;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#adicionar-btn:hover {
+    background-color: #ffbbff;
+}
+
+/* Estilo da Lista (<ul>) */
+#lista-de-compras {
+    list-style: none;
+    padding: 0;
+}
+
+#lista-de-compras li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    background-color: #fff;
+    border-left: 5px solid #007bff; 
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* Estilizando as partes internas do item */
+.quantidade {
+    font-weight: bold;
+    color: #007bff;
+    margin-right: 15px;
+}
+
+.nome-item {
+    flex-grow: 1;
+    font-size: 1.1em;
+}
+
+.local-data {
+    font-size: 0.85em;
+    color: #666;
+    margin-left: 20px;
+}
+
+/* NOVO CSS: Estilo para o botão de remoção */
+.remover-btn {
+    background-color: #dc3545; /* Vermelho */
+    color: white;
+    border: none;
+    border-radius: 50%; /* Torna o botão redondo */
+    width: 28px; /* Aumentado um pouco para melhor clique */
+    height: 28px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.9em;
+    margin-left: 15px; 
+    transition: background-color 0.2s;
+    flex-shrink: 0; /* Impede que o botão encolha */
+}
+
+.remover-btn:hover {
+    background-color: #c82333;
+}
+
+/* ========================================================= */
+/* Media Query: AJUSTES PARA TELAS PEQUENAS (SMARTPHONES) */
+/* Aplicar estilos apenas quando a largura da tela for no máximo 600px */
+/* ========================================================= */
+@media (max-width: 600px) {
+    
+    body {
+        /* Remove a largura máxima para o conteúdo preencher toda a tela */
+        max-width: none;
+        /* Reduz o padding nas laterais */
+        padding: 15px 10px;
+    }
+
+    /* O elemento de entrada (formulário) deve ter os itens empilhados */
+    .entrada-item {
+        /* Garante que os itens fiquem um abaixo do outro */
+        flex-direction: column;
+        gap: 8px;
+        padding: 10px;
+    }
+
+    /* O botão de adicionar deve ocupar toda a largura */
+    #adicionar-btn {
+        width: 100%;
+        margin-top: 5px; /* Espaçamento extra acima do botão */
+    }
+
+    /* Os itens da lista (<li>) também precisam se reorganizar */
+    #lista-de-compras li {
+        /* Permite quebra de linha se não houver espaço suficiente */
+        flex-wrap: wrap; 
+        padding: 10px;
+        font-size: 0.9em;
+    }
+    
+    /* Move o bloco de Local/Data para a linha de baixo para economizar espaço */
+    .local-data {
+        flex-basis: 100%; /* Ocupa a largura total (100%) */
+        order: 3; /* Move para a última posição visual */
+        margin-top: 5px;
+        margin-left: 0;
+        font-size: 0.8em;
+    }
+    
+    /* Move o botão de remover para o canto */
+    .remover-btn {
+        order: 4; /* Move para a última posição visual */
+    }
+}

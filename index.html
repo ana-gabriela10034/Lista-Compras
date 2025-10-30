@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Compras Avançada</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>🛒 Lista de Compras</h1>
+    
+    <div class="entrada-item">
+        <input type="date" id="data-compra" title="Data da Compra">
+        <input type="text" id="local-compra" placeholder="Local (Ex: Supermercado A)">
+        
+        <input type="number" id="quantidade-item" placeholder="Qtd" min="1" value="1" title="Quantidade">
+        <input type="text" id="item-novo" placeholder="Nome do Item de Compra" required>
+        
+        <button id="adicionar-btn">Adicionar</button>
+    </div>
+
+    <hr>
+
+    <h2>Itens Registrados</h2>
+    <ul id="lista-de-compras">
+        </ul>
+    
+    <script src="script.js"></script>
+</body>
+</html>
